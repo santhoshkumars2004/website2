@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Really Know Me? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink-hot: #ff4081;
+            --coral: #ff6b9d;
+            --rose: #e91e63;
+            --text-dark: #5a2d4a;
+            --text-light: #9b6b8a;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0ec 20%, #ffd4c4 40%, #f5e6ff 60%, #e8d5f5 80%, #ffeef8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--text-dark);
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating hearts BG */
+        .hearts-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .fh {
+            position: absolute;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg) scale(.5);
+            }
+
+            10% {
+                opacity: .6;
+            }
+
+            90% {
+                opacity: .6;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) rotate(720deg) scale(1.2);
+            }
+        }
+
+        /* Quiz Container */
+        .quiz-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 520px;
+            padding: 1.5rem;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pink-hot), var(--coral), #a18cd1);
+            border-radius: 50px;
+            transition: width 0.6s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        /* Card */
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 8px 32px rgba(233, 30, 99, 0.12);
+            text-align: center;
+            transition: transform 0.4s;
+        }
+
+        .quiz-card.shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-12px) rotate(-1deg);
+            }
+
+            40% {
+                transform: translateX(10px) rotate(1deg);
+            }
+
+            60% {
+                transform: translateX(-8px);
+            }
+
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        .quiz-card.correct-pop {
+            animation: correctPop 0.6s ease;
+        }
+
+        @keyframes correctPop {
+            0% {
+                transform: scale(1);
+            }
+
+            30% {
+                transform: scale(1.05);
+            }
+
+            60% {
+                transform: scale(0.97);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .quiz-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .quiz-question {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+
+        /* Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .option-btn {
+            padding: 0.9rem 1rem;
+            border: 2px solid rgba(255, 143, 191, 0.3);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            border-color: var(--pink-hot);
+            background: rgba(255, 64, 129, 0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.15);
+        }
+
+        .option-btn.correct {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.15);
+            color: #2e7d32;
+            animation: correctPulse 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .option-btn.wrong {
+            border-color: #ef5350;
+            background: rgba(239, 83, 80, 0.12);
+            color: #c62828;
+            animation: wrongShake 0.4s ease;
+        }
+
+        @keyframes wrongShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            opacity: 0.6;
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            min-height: 2rem;
+            transition: all 0.3s;
+        }
+
+        .feedback.correct-fb {
+            color: #4caf50;
+        }
+
+        .feedback.wrong-fb {
+            color: #ef5350;
+        }
+
+        /* Score display */
+        .score-display {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .score-heart {
+            font-size: 1.4rem;
+            transition: all 0.3s;
+            filter: grayscale(100%) opacity(0.3);
+        }
+
+        .score-heart.filled {
+            filter: none;
+            animation: heartPop 0.4s ease;
+        }
+
+        .score-heart.broken {
+            filter: grayscale(100%) opacity(0.5);
+        }
+
+        @keyframes heartPop {
+            0% {
+                transform: scale(0);
+            }
+
+            60% {
+                transform: scale(1.3);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* ===== COMPLETION SCREEN ===== */
+        .completion-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .completion-screen.active {
+            display: block;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .completion-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .completion-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .completion-title.success {
+            background: linear-gradient(135deg, var(--pink-hot), var(--coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .completion-msg {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-unlock {
+            background: linear-gradient(135deg, #ff6b9d, #ff4081, #e91e63);
+            color: white;
+            box-shadow: 0 6px 25px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn-unlock:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 35px rgba(255, 64, 129, 0.5);
+        }
+
+        .btn-retry {
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--text-dark);
+            border: 2px solid var(--pink-hot);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-retry:hover {
+            background: var(--pink-hot);
+            color: white;
+        }
+
+        /* Confetti burst for correct answers */
+        .mini-confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 1.2rem;
+            animation: miniPop 1s ease-out forwards;
+        }
+
+        @keyframes miniPop {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0) rotate(0);
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot));
+            }
+        }
+
+        /* Big celebration confetti canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 200;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Text Input Question */
+        .text-input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .text-input-area textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 1rem;
+            border: 2px solid rgba(255, 143, 191, 0.3);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .text-input-area textarea:focus {
+            border-color: var(--pink-hot);
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.15);
+        }
+
+        .text-input-area textarea::placeholder {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .submit-text-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--coral), var(--pink-hot));
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-text-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 64, 129, 0.3);
+        }
+
+        .submit-text-btn:disabled {
+            opacity: 0.4;
+            cursor: default;
+            transform: none;
+        }
+
+        /* Bestie Section header */
+        .section-divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .quiz-question {
+                font-size: 1.2rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-card {
+                padding: 2rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="quiz-wrapper">
+        <!-- Progress -->
+        <div class="progress-bar-container">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Question 1 of 5</div>
+
+        <!-- Quiz Card -->
+        <div class="quiz-card" id="quizCard">
+            <span class="quiz-emoji" id="quizEmoji">🤔</span>
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="score-display" id="scoreDisplay"></div>
+        </div>
+
+        <!-- Completion Screen -->
+        <div class="completion-screen" id="completionScreen">
+            <div class="quiz-card">
+                <span class="completion-emoji" id="compEmoji"></span>
+                <div class="completion-title" id="compTitle"></div>
+                <p class="completion-msg" id="compMsg"></p>
+                <button class="btn-primary" id="compBtn"></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ─── QUESTIONS ───
+        const questions = [
+            {
+                emoji: "💕",
+                question: "Which is the day I like the most with you?",
+                options: ["June 24", "Aug 16 (Before week of your big function)", "January 3", "June 9"],
+                correct: 1,
+                type: "mcq"
+            },
+            {
+                emoji: "💑",
+                question: "When was the first time we went dating?",
+                options: ["Jan 15 2022", "Jan 25 2023", "Nov 31 2021", "Dec 16 2021"],
+                correct: 0,
+                type: "mcq"
+            },
+            {
+                emoji: "📅",
+                question: "How many days has it been since we started our journey together?",
+                options: ["1,698 days", "1,476 days", "1,750 days", "1,300 days"],
+                correct: 0,
+                type: "mcq"
+            },
+            {
+                emoji: "🥰",
+                question: "What do you love in me soooo much?",
+                options: ["Caring", "The way I am talking", "The way I'm pressing your boobies 😏", "The way I'm being happy with you"],
+                correct: 1,
+                type: "mcq"
+            },
+            {
+                emoji: "✍️",
+                question: "Tell me one thing that I want to make changes of myself to be a better person with you and make you happy whenever I can do?",
+                type: "text",
+                placeholder: "Write from your heart... 💖"
+            },
+            // ─── BONUS QUESTIONS ───
+            {
+                emoji: "🙈",
+                question: "What is my most annoying habit?",
+                options: ["Being late", "Overthinking", "Phone addiction", "Being moody"],
+                correct: 1,
+                type: "mcq",
+                isBestie: true
+            },
+            {
+                emoji: "🎶",
+                question: "Which is the song that I always sing for you?",
+                options: ["Naan pirakkum Munne ada nee pirandadhe", "Pasoori", "Kesariya", "Let Me Love You"],
+                correct: 0,
+                type: "mcq",
+                isBestie: true
+            },
+            {
+                emoji: "😘",
+                question: "What's the one thing we never get bored of doing together?",
+                options: ["Shopping", "Kissing", "Road trips", "Eating out"],
+                correct: 1,
+                type: "mcq",
+                isBestie: true
+            }
+        ];
+
+        const TOTAL = questions.length;
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+        let shownBestieDivider = false;
+
+        // ─── INIT ───
+        document.addEventListener('DOMContentLoaded', () => {
+            createHearts();
+            renderScoreHearts();
+            loadQuestion();
+        });
+
+        // ─── FLOATING HEARTS ───
+        function createHearts() {
+            const bg = document.getElementById('heartsBg');
+            const icons = ['💕', '💗', '💖', '✨', '🌸', '🦋'];
+            for (let i = 0; i < 18; i++) {
+                const s = document.createElement('span');
+                s.className = 'fh';
+                s.textContent = icons[Math.floor(Math.random() * icons.length)];
+                s.style.left = Math.random() * 100 + '%';
+                s.style.fontSize = (.8 + Math.random() * 1.2) + 'rem';
+                s.style.animationDuration = (8 + Math.random() * 12) + 's';
+                s.style.animationDelay = (Math.random() * 10) + 's';
+                bg.appendChild(s);
+            }
+        }
+
+        // ─── SCORE HEARTS ───
+        function renderScoreHearts() {
+            const sd = document.getElementById('scoreDisplay');
+            sd.innerHTML = '';
+            for (let i = 0; i < TOTAL; i++) {
+                const h = document.createElement('span');
+                h.className = 'score-heart';
+                h.textContent = '❤️';
+                h.id = 'sh-' + i;
+                sd.appendChild(h);
+            }
+        }
+
+        // ─── LOAD QUESTION ───
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQ];
+
+            // Show bestie divider when reaching bestie questions
+            if (q.isBestie && !shownBestieDivider) {
+                shownBestieDivider = true;
+                const card = document.getElementById('quizCard');
+                const divider = document.createElement('div');
+                divider.className = 'section-divider';
+                divider.textContent = '✨ Bonus: Bestie Round! ✨';
+                card.parentNode.insertBefore(divider, card);
+                // Brief pause then load
+                setTimeout(() => { divider.style.display = 'none'; actuallyLoadQ(); }, 1500);
+                return;
+            }
+            actuallyLoadQ();
+        }
+
+        function actuallyLoadQ() {
+            const q = questions[currentQ];
+            document.getElementById('quizEmoji').textContent = q.emoji;
+            document.getElementById('quizQuestion').textContent = q.question;
+            document.getElementById('progressText').textContent = `Question ${currentQ + 1} of ${TOTAL}`;
+            document.getElementById('progressFill').style.width = ((currentQ) / TOTAL * 100) + '%';
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            if (q.type === 'text') {
+                // ─── TEXT INPUT QUESTION ───
+                grid.className = 'text-input-area';
+                const textarea = document.createElement('textarea');
+                textarea.placeholder = q.placeholder || 'Write your answer...';
+                textarea.id = 'textAnswer';
+                grid.appendChild(textarea);
+
+                const submitBtn = document.createElement('button');
+                submitBtn.className = 'submit-text-btn';
+                submitBtn.textContent = 'Submit with Love 💝';
+                submitBtn.disabled = true;
+                submitBtn.onclick = () => submitTextAnswer(textarea.value);
+                grid.appendChild(submitBtn);
+
+                // Enable button when text is entered
+                textarea.addEventListener('input', () => {
+                    submitBtn.disabled = textarea.value.trim().length === 0;
+                });
+            } else {
+                // ─── MULTIPLE CHOICE ───
+                grid.className = 'options-grid';
+                q.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = opt;
+                    btn.onclick = () => selectAnswer(i, btn);
+                    grid.appendChild(btn);
+                });
+            }
+
+            const card = document.getElementById('quizCard');
+            card.style.display = 'block';
+            card.classList.remove('shake', 'correct-pop');
+            void card.offsetWidth;
+        }
+
+        // ─── TEXT ANSWER SUBMIT ───
+        function submitTextAnswer(text) {
+            if (answered || !text.trim()) return;
+            answered = true;
+
+            const card = document.getElementById('quizCard');
+            const fb = document.getElementById('feedback');
+            const heart = document.getElementById('sh-' + currentQ);
+            const submitBtn = document.querySelector('.submit-text-btn');
+            const textarea = document.getElementById('textAnswer');
+
+            submitBtn.disabled = true;
+            textarea.disabled = true;
+
+            // Text answers always count as correct (it's a heartfelt response ❤️)
+            card.classList.add('correct-pop');
+            fb.textContent = "That's so sweet! I love your honesty 🥹💖";
+            fb.className = 'feedback correct-fb';
+            heart.classList.add('filled');
+            score++;
+            spawnMiniConfetti(submitBtn);
+
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ < TOTAL) {
+                    loadQuestion();
+                } else {
+                    showCompletion();
+                }
+            }, 2000);
+        }
+
+        // ─── SELECT ANSWER (MCQ) ───
+        function selectAnswer(idx, btn) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQ];
+            const allBtns = document.querySelectorAll('.option-btn');
+            const card = document.getElementById('quizCard');
+            const fb = document.getElementById('feedback');
+            const heart = document.getElementById('sh-' + currentQ);
+
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (idx === q.correct) {
+                btn.classList.add('correct');
+                card.classList.add('correct-pop');
+                fb.textContent = getCorrectMsg();
+                fb.className = 'feedback correct-fb';
+                heart.classList.add('filled');
+                score++;
+                spawnMiniConfetti(btn);
+            } else {
+                btn.classList.add('wrong');
+                card.classList.add('shake');
+                allBtns[q.correct].classList.add('correct');
+                fb.textContent = getWrongMsg();
+                fb.className = 'feedback wrong-fb';
+                heart.classList.add('broken');
+                heart.textContent = '🖤';
+            }
+
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ < TOTAL) {
+                    loadQuestion();
+                } else {
+                    showCompletion();
+                }
+            }, 1600);
+        }
+
+        // ─── COMPLETION ───
+        function showCompletion() {
+            document.getElementById('quizCard').style.display = 'none';
+            document.getElementById('progressFill').style.width = '100%';
+            document.getElementById('progressText').textContent = 'All done!';
+
+            const screen = document.getElementById('completionScreen');
+            const emoji = document.getElementById('compEmoji');
+            const title = document.getElementById('compTitle');
+            const msg = document.getElementById('compMsg');
+            const btn = document.getElementById('compBtn');
+
+            const passed = score >= 6; // Need at least 6 out of 8
+            if (passed) {
+                emoji.textContent = '🎉';
+                title.textContent = 'You really know me!';
+                title.classList.add('success');
+                msg.textContent = `You got ${score}/${TOTAL}! You've unlocked our journey 💖`;
+                btn.textContent = 'See Our Journey 📸';
+                btn.className = 'btn-primary btn-unlock';
+                btn.onclick = () => { window.location.href = 'journey.html'; };
+                launchConfetti();
+            } else {
+                emoji.textContent = '😢';
+                title.textContent = 'Almost there...';
+                title.classList.remove('success');
+                msg.textContent = `You got ${score}/${TOTAL}. You need at least 6 to unlock our journey!`;
+                btn.textContent = 'Try Again 💪';
+                btn.className = 'btn-primary btn-retry';
+                btn.onclick = () => { location.reload(); };
+            }
+            screen.classList.add('active');
+        }
+
+        // ─── MINI CONFETTI ON CORRECT ───
+        function spawnMiniConfetti(btn) {
+            const rect = btn.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const emojis = ['💖', '✨', '⭐', '🌟', '💗', '🎉'];
+            for (let i = 0; i < 10; i++) {
+                const el = document.createElement('span');
+                el.className = 'mini-confetti';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const angle = (Math.PI * 2 / 10) * i;
+                const dist = 60 + Math.random() * 80;
+                el.style.left = cx + 'px';
+                el.style.top = cy + 'px';
+                el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                el.style.setProperty('--rot', (Math.random() * 360) + 'deg');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1100);
+            }
+        }
+
+        // ─── BIG CONFETTI ───
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#ff4081', '#ff6b9d', '#e91e63', '#a18cd1', '#fbc2eb', '#ffd4c4', '#ffeb3b', '#4caf50'];
+            const pieces = [];
+            for (let i = 0; i < 150; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width, y: -20 - Math.random() * canvas.height,
+                    w: 5 + Math.random() * 6, h: 3 + Math.random() * 4,
+                    c: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4,
+                    r: Math.random() * 360, rs: (Math.random() - .5) * 10,
+                    o: .8 + Math.random() * .2
+                });
+            }
+            let f = 0;
+            function draw() {
+                f++;
+                if (f > 300) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const fade = f > 240 ? (300 - f) / 60 : 1;
+                pieces.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += .03; p.r += p.rs;
+                    p.x += Math.sin(f * .05 + p.r) * .5;
+                    ctx.save();
+                    ctx.globalAlpha = p.o * fade;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.r * Math.PI / 180);
+                    ctx.fillStyle = p.c;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // ─── RANDOM MESSAGES ───
+        const correctMsgs = ["Yay! You know me so well! 🥰", "That's right, baby! 💖", "Perfect! 😍", "You're the best! ✨", "Correct! We're meant to be 💕"];
+        const wrongMsgs = ["Oops! Not quite 😅", "Aww, wrong one! 💔", "Hmm, try to remember! 🤭", "Nope! But I still love you 😘", "Wrong! Pay more attention to me 😜"];
+        function getCorrectMsg() { return correctMsgs[Math.floor(Math.random() * correctMsgs.length)]; }
+        function getWrongMsg() { return wrongMsgs[Math.floor(Math.random() * wrongMsgs.length)]; }
+    </script>
+</body>
+
+</html>

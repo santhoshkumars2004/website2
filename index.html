@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <meta name="description" content="A special Valentine's Day surprise just for you">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- ============ PAGE 1: THE QUESTION ============ -->
+    <div class="page page-question active" id="pageQuestion">
+        <div class="content-wrapper">
+            <!-- Couple Illustration -->
+            <div class="illustration-container">
+                <img src="couple.png" alt="Cute romantic couple" class="couple-img">
+                <div class="glow-ring"></div>
+            </div>
+
+            <!-- Main Question -->
+            <h1 class="main-title">
+                <span class="title-line">Will you be my</span>
+                <span class="title-line title-accent">Valentine?</span>
+                <span class="title-emoji">💕</span>
+            </h1>
+
+            <p class="subtitle">Every love story is beautiful, but ours is my favorite ✨</p>
+
+            <!-- Buttons -->
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="btnYes" onclick="sayYes()">
+                    <span class="btn-text">Yes! 💖</span>
+                    <span class="btn-glow"></span>
+                </button>
+                <button class="btn btn-no" id="btnNo">
+                    <span class="btn-text">No 💔</span>
+                </button>
+            </div>
+
+            <p class="hint-text" id="hintText"></p>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 2: THE YES RESPONSE ============ -->
+    <div class="page page-yes" id="pageYes">
+        <!-- Burst Hearts Container -->
+        <div class="burst-container" id="burstContainer"></div>
+
+        <!-- Confetti Canvas -->
+        <canvas id="confettiCanvas"></canvas>
+
+        <div class="content-wrapper yes-content">
+            <!-- Pulsing Heart -->
+            <div class="big-heart-container">
+                <div class="big-heart" id="bigHeart">
+                    <svg viewBox="0 0 100 100" class="heart-svg">
+                        <path
+                            d="M50 88.9C47.5 86.6 5 50.8 5 30.7 5 17.4 15.7 6.8 29 6.8c7.9 0 15.3 3.8 20 10.1h2c4.7-6.3 12.1-10.1 20-10.1 13.3 0 24 10.6 24 23.9 0 20.1-42.5 55.9-45 58.2z"
+                            fill="url(#heartGrad)" />
+                        <defs>
+                            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff6b9d" />
+                                <stop offset="50%" style="stop-color:#ff4081" />
+                                <stop offset="100%" style="stop-color:#e91e63" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="heart-rings">
+                    <div class="heart-ring ring-1"></div>
+                    <div class="heart-ring ring-2"></div>
+                    <div class="heart-ring ring-3"></div>
+                </div>
+            </div>
+
+            <!-- Sweet Message -->
+            <h2 class="yes-title">I knew you'd say yes! ❤️</h2>
+            <p class="yes-message">You make every day feel like Valentine's Day.</p>
+            <p class="yes-message delay-1">My heart beats only for you 💗</p>
+
+            <!-- Love Letter -->
+            <div class="love-letter glass-card">
+                <div class="letter-header">
+                    <span class="letter-icon">💌</span>
+                    <span class="letter-label">A little note for you</span>
+                </div>
+                <div class="letter-lines" id="letterLines">
+                    <p class="letter-line" data-delay="0">In a world full of people,</p>
+                    <p class="letter-line" data-delay="1">my eyes will always search for you.</p>
+                    <p class="letter-line" data-delay="2">My hand will always hold yours.</p>
+                    <p class="letter-line" data-delay="3">My heart will always choose you.</p>
+                    <p class="letter-line" data-delay="4">Happy Valentine's Day, my love 🌹</p>
+                </div>
+            </div>
+
+            <!-- Floating Romantic Elements -->
+            <div class="floating-elements" id="floatingElements"></div>
+
+            <!-- Music Toggle -->
+            <button class="music-toggle glass-card" id="musicToggle" onclick="toggleMusic()">
+                <span class="music-icon">🎵</span>
+                <span class="music-label" id="musicLabel">Play Music</span>
+            </button>
+
+            <!-- See Our Journey Button -->
+            <div class="journey-btn-container">
+                <button class="btn btn-journey" id="btnJourney" onclick="goToJourney()">
+                    <span class="btn-text">See Our Journey 📸</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music (royalty-free romantic tune) -->
+    <audio id="bgMusic" loop preload="none">
+        <source src="https://cdn.pixabay.com/audio/2024/11/29/audio_8aac0f69f0.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

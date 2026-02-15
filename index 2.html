@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Sandy ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .subtext {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background-color: white;
+      color: #ff4d6d;
+      position: absolute;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Heart animation */
+    .heart {
+      width: 170px;
+      height: 170px;
+      background-color: #ff4d6d;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: pulse 1s infinite;
+      margin: 30px auto;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 170px;
+      height: 170px;
+      background-color: #ff4d6d;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -85px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 85px;
+      top: 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: rotate(-45deg) scale(1); }
+      50% { transform: rotate(-45deg) scale(1.2); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    .message {
+      font-size: 2rem;
+      margin-top: 20px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Music button */
+    #musicBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn">🔊</button>
+
+  <!-- Main Proposal -->
+  <div class="container" id="mainContent">
+    <h1>Hey, Sandy 💖</h1>
+    <div class="subtext">
+      You make my world brighter just by being in it.<br>
+      Every smile of yours feels like home.<br><br>
+      <strong>Will you be my Valentine? 💕</strong>
+    </div>
+
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <!-- Yes Screen -->
+  <div class="container hidden" id="yesContent">
+    <div class="heart"></div>
+    <div class="message">
+      Yay! I knew you would say yes! ❤️<br><br>
+      <strong>Kundu Paya, I will always love you ❤️</strong>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const mainContent = document.getElementById("mainContent");
+    const yesContent = document.getElementById("yesContent");
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    // No button escape 😄
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Yes button
+    yesBtn.addEventListener("click", () => {
+      mainContent.classList.add("hidden");
+      yesContent.classList.remove("hidden");
+      music.play();
+      musicBtn.textContent = "🔇";
+    });
+
+    // Music toggle
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        musicBtn.textContent = "🔇";
+      } else {
+        music.pause();
+        musicBtn.textContent = "🔊";
+      }
+    });
+  </script>
+
+</body>
+</html>
