@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Task notes
+task.md
+
+# Unused root-level media (not part of the website)
+WhatsApp Video 2026-02-15 at 00.50.05.mp4
+WhatsApp Video 2026-02-15 at 00.50.10.mp4
+WhatsApp Video 2026-02-15 at 00.50.19.mp4
+WhatsApp Video 2026-02-15 at 00.50.30.mp4
+WhatsApp Video 2026-02-15 at 00.50.34.mp4
+WhatsApp Video 2026-02-15 at 00.52.41.mp4
+WhatsApp Video 2026-02-15 at 00.52.57.mp4
+WhatsApp Video 2026-02-15 at 00.53.04.mp4
+WhatsApp Video 2026-02-15 at 00.53.55 (1).mp4
+WhatsApp Video 2026-02-15 at 00.53.55.mp4
+WhatsApp Video 2026-02-15 at 00.53.56.mp4
+WhatsApp Video 2026-02-15 at 12.19.23.mp4
+WhatsApp Image 2026-02-15 at 00.49.54.jpeg
+
+# Backup / duplicate files
+index 2.html
